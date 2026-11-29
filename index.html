@@ -421,8 +421,26 @@
     function unlockGift() {
       const input = passInput.value.trim();
       const errorMsg = document.getElementById("errorMsg");
+      const lockScreen = document.getElementById("lockScreen");
+      const giftContent = document.getElementById("giftContent");
 
       if (input === SECRET_PASS) {
         errorMsg.textContent = "";
         updateDaysCounter();
-        document.getElementById
+        lockScreen.classList.add("hidden");
+        giftContent.classList.remove("hidden");
+        startFlowersAndButterflies();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        errorMsg.textContent = "كلمة السر غير صحيحة، حاول مرة أخرى ❤️";
+      }
+    }
+
+    passInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        unlockGift();
+      }
+    });
+  </script>
+</body>
+</html>
