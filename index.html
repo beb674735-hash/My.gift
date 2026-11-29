@@ -55,18 +55,18 @@
         transform: translateY(0) translateX(0) rotate(0deg);
         opacity: 0;
       }
-      12% {
+      10% {
         opacity: 0.95;
       }
       50% {
-        transform: translateY(-52vh) translateX(var(--drift, 24px)) rotate(12deg);
+        transform: translateY(-55vh) translateX(var(--drift, 24px)) rotate(12deg);
         opacity: 0.95;
       }
       88% {
         opacity: 0.85;
       }
       100% {
-        transform: translateY(-112vh) translateX(calc(var(--drift, 24px) * -0.6)) rotate(-10deg);
+        transform: translateY(-115vh) translateX(calc(var(--drift, 24px) * -0.6)) rotate(-10deg);
         opacity: 0;
       }
     }
@@ -157,7 +157,7 @@
     input:focus {
       box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.45);
     }
-    button, .btn-link {
+    button {
       display: block;
       width: 100%;
       padding: 13px;
@@ -168,13 +168,12 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
       text-align: center;
       margin-top: 10px;
       transition: background 0.2s ease, transform 0.1s ease;
     }
-    button:hover, .btn-link:hover { background: #e23776; }
-    button:active, .btn-link:active { transform: scale(0.99); }
+    button:hover { background: #e23776; }
+    button:active { transform: scale(0.99); }
     .hidden { display: none; }
     .error {
       color: #ff9eb5;
@@ -225,14 +224,8 @@
     }
     audio {
       width: 100%;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       border-radius: 999px;
-    }
-    .small-note {
-      font-size: 12px;
-      color: #e6c2d1;
-      line-height: 1.6;
-      margin-top: 8px;
     }
     .ending-note {
       margin-top: 20px;
@@ -244,13 +237,6 @@
       font-size: 16px;
       font-weight: 700;
       color: #ffe6f0;
-    }
-    code {
-      background: rgba(0, 0, 0, 0.25);
-      padding: 2px 6px;
-      border-radius: 6px;
-      direction: ltr;
-      display: inline-block;
     }
   </style>
 </head>
@@ -280,7 +266,7 @@
     <!-- معرض الصور -->
     <div class="gallery">
       <div class="image-container">
-        <img src="1000209078.jpg" alt="صورة يدين متشابكتين" onerror="this.style.display='none';" />
+        <img src="WA_1795925810527.jpeg" alt="صورتنا" onerror="this.style.display='none';" />
       </div>
       <div class="caption">12/12/2025 — بداية حكايتنا الجميلة ❤️</div>
     </div>
@@ -288,20 +274,13 @@
     <br>
     <div class="letter">حبيبتي وأميرتي ومليكتي وعشيقتي ومُغرمتي ومُدلّلتي وعزيزتي وقُرة عيني ونبض قلبي وسكينة روحي ومهجتي ومُلهمتي وأنسي ووطن قلبي ومأمن روحي وموطن حنيني وسر ابتسامتي وجميل أيامي وأغلى أوقاتي وصباحي ومسائي وليلي ونهاري وفجري وقمري ونجمي وسمائي وغنيمتي البيضاء ومطري وكوكبي ووجهتي وطريقي ومرفئي وملاذي ومأواي وطمأنينتي وفرحي وحكايتي وأجمل ما خبأه لي القدر، أنتِ قلبي حين يضيق وروحي حين تتعب وعيني حين تشتاق وصوتي حين يعجز الكلام وأمنيتي حين أتمنى ودعائي حين أرفع يدي، وأنتِ الجوهرة التي لا أضعها حول عنقي بل أحملها في أعماق قلبي، أنتِ وطني الذي لا أريد له حدودًا وسماء لا أخشى تحتها الغياب وحكاية كلما قرأتها تمنيت ألا تبلغ نهايتها وبحبك ياحماره</div>
 
-    <!-- قسم الأغنية: كل وعد - وائل جسار -->
+    <!-- قسم الأغنية -->
     <div class="music-box">
-      <div class="music-title">🎵 أغنيتنا: كل وعد — وائل جسار</div>
-      <audio controls preload="metadata">
-        <source src="koul-waad.mp3" type="audio/mpeg" />
+      <div class="music-title">🎵 أغنيتنا — أدرينالين · محمد حماقي</div>
+      <audio id="bgMusic" controls preload="auto" loop>
+        <source src="Hamaki - Adrenaline - حماقي - ادرينالين (M4A_128K).m4a" type="audio/mp4" />
         متصفحك لا يدعم تشغيل الصوت.
       </audio>
-      <a class="btn-link" target="_blank" rel="noopener noreferrer"
-         href="https://www.youtube.com/results?search_query=%D9%83%D9%84+%D9%88%D8%B9%D8%AF+%D9%88%D8%A7%D8%A6%D9%84+%D8%AC%D8%B3%D8%A7%D8%B1">
-        تشغيل «كل وعد» لوائل جسار
-      </a>
-      <div class="small-note">
-        ملاحظة: لتشغيل الأغنية مباشرة، ضع ملف الأغنية بصيغة MP3 في نفس المجلد باسم <code>koul-waad.mp3</code> والصورة باسم <code>1000209078.jpg</code> (أو ضع رابط الصورة المباشر مكان <code>1000209078.jpg</code>).
-      </div>
     </div>
 
     <!-- ختام الصفحة في الأسفل -->
@@ -313,8 +292,11 @@
     const START_DATE = new Date(2025, 11, 12, 0, 0, 0); // 12 ديسمبر 2025 الساعة 00:00
     const passInput = document.getElementById("passInput");
     const fxLayer = document.getElementById("fxLayer");
+    const bgMusic = document.getElementById("bgMusic");
     let counterInterval = null;
     let fxInterval = null;
+    let fxStopTimeout = null;
+    let fxBurstTimeouts = [];
 
     function createFlowerSVG(color) {
       return `
@@ -343,22 +325,27 @@
       `;
     }
 
-    function spawnFloatingElement() {
+    function spawnFloatingElement(startMidScreen = false) {
       if (!fxLayer) return;
 
       const el = document.createElement("div");
       el.className = "floating-item";
 
-      const isButterfly = Math.random() < 0.34;
+      const isButterfly = Math.random() < 0.38;
       const leftPercent = Math.random() * 94;
-      const duration = 5.5 + Math.random() * 4.5;
-      const drift = (Math.random() * 90 - 45).toFixed(0) + "px";
-      const scale = (0.75 + Math.random() * 0.65).toFixed(2);
+      const duration = 3.2 + Math.random() * 2.6;
+      const drift = (Math.random() * 110 - 55).toFixed(0) + "px";
+      const scale = (0.8 + Math.random() * 0.75).toFixed(2);
 
       el.style.left = leftPercent + "%";
       el.style.animationDuration = duration + "s";
       el.style.setProperty("--drift", drift);
       el.style.transform = `scale(${scale})`;
+
+      if (startMidScreen) {
+        const randomDelay = -(Math.random() * duration * 0.75).toFixed(2);
+        el.style.animationDelay = randomDelay + "s";
+      }
 
       if (isButterfly) {
         const palettes = [
@@ -378,22 +365,44 @@
 
       setTimeout(() => {
         el.remove();
-      }, duration * 1000 + 200);
+      }, duration * 1000 + 300);
+    }
+
+    function stopFlowersAndButterflies() {
+      if (fxInterval) {
+        clearInterval(fxInterval);
+        fxInterval = null;
+      }
+      if (fxStopTimeout) {
+        clearTimeout(fxStopTimeout);
+        fxStopTimeout = null;
+      }
+      fxBurstTimeouts.forEach(id => clearTimeout(id));
+      fxBurstTimeouts = [];
     }
 
     function startFlowersAndButterflies() {
-      if (fxInterval) return;
+      stopFlowersAndButterflies();
 
-      for (let i = 0; i < 22; i++) {
-        setTimeout(spawnFloatingElement, i * 90);
+      for (let i = 0; i < 42; i++) {
+        const t = setTimeout(() => spawnFloatingElement(i < 22), i * 35);
+        fxBurstTimeouts.push(t);
       }
 
       fxInterval = setInterval(() => {
-        spawnFloatingElement();
-        if (Math.random() < 0.55) {
-          spawnFloatingElement();
+        spawnFloatingElement(false);
+        spawnFloatingElement(false);
+        if (Math.random() < 0.75) {
+          spawnFloatingElement(false);
         }
-      }, 420);
+      }, 220);
+
+      fxStopTimeout = setTimeout(() => {
+        if (fxInterval) {
+          clearInterval(fxInterval);
+          fxInterval = null;
+        }
+      }, 10000);
     }
 
     function renderCounter() {
@@ -426,21 +435,3 @@
 
       if (input === SECRET_PASS) {
         errorMsg.textContent = "";
-        updateDaysCounter();
-        lockScreen.classList.add("hidden");
-        giftContent.classList.remove("hidden");
-        startFlowersAndButterflies();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        errorMsg.textContent = "كلمة السر غير صحيحة، حاول مرة أخرى ❤️";
-      }
-    }
-
-    passInput.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        unlockGift();
-      }
-    });
-  </script>
-</body>
-</html>
