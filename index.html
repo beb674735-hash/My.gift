@@ -251,7 +251,7 @@
     <h2 class="en-title">I adore you, and your eyes melt my heart</h2>
     <p>اكتب كلمة السر بيننا علشان تفتح الهدية</p>
     <input type="text" id="passInput" placeholder="اكتب كلمة السر..." autocomplete="off" />
-    <button type="button" onclick="unlockGift()">افتح الهدية</button>
+    <button type="button" id="unlockBtn" onclick="unlockGift()">افتح الهدية</button>
     <p class="error" id="errorMsg"></p>
   </div>
 
@@ -289,7 +289,7 @@
 
   <script>
     const SECRET_PASS = "12/12/2025";
-    const START_DATE = new Date(2025, 11, 12, 0, 0, 0); // 12 ديسمبر 2025 الساعة 00:00
+    const START_DATE = new Date(2025, 11, 12, 0, 0, 0);
     const passInput = document.getElementById("passInput");
     const fxLayer = document.getElementById("fxLayer");
     const bgMusic = document.getElementById("bgMusic");
@@ -297,6 +297,7 @@
     let fxInterval = null;
     let fxStopTimeout = null;
     let fxBurstTimeouts = [];
+    let isUnlocked = false;
 
     function createFlowerSVG(color) {
       return `
@@ -333,7 +334,7 @@
 
       const isButterfly = Math.random() < 0.38;
       const leftPercent = Math.random() * 94;
-      const duration = 3.2 + Math.random() * 2.6;
+      const duration = 3.2 + Math.random() * 2.4;
       const drift = (Math.random() * 110 - 55).toFixed(0) + "px";
       const scale = (0.8 + Math.random() * 0.75).toFixed(2);
 
@@ -406,6 +407,9 @@
     }
 
     function renderCounter() {
+      const counterEl = document.getElementById("daysCounter");
+      if (!counterEl) return;
+
       const now = new Date();
       const diffMs = Math.max(0, now - START_DATE);
 
@@ -415,7 +419,7 @@
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
 
-      document.getElementById("daysCounter").innerHTML =
+      counterEl.innerHTML =
         `منذ <span>12/12/2025</span>:<br>` +
         `<span>${days}</span> يوم · <span>${hours}</span> ساعة · <span>${minutes}</span> دقيقة · <span>${seconds}</span> ثانية ❤️`;
     }
@@ -427,11 +431,51 @@
       }
     }
 
+    function playGiftMusic() {
+      if (!bgMusic) return;
+      bgMusic.currentTime = 0;
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          const resumeOnTouch = () => {
+            bgMusic.play().catch(() => {});
+            document.removeEventListener("click", resumeOnTouch);
+            document.removeEventListener("touchstart", resumeOnTouch);
+          };
+          document.addEventListener("click", resumeOnTouch, { once: true });
+          document.addEventListener("touchstart", resumeOnTouch, { once: true });
+        });
+      }
+    }
+
     function unlockGift() {
-      const input = passInput.value.trim();
+      const input = passInput ? passInput.value.trim() : "";
       const errorMsg = document.getElementById("errorMsg");
       const lockScreen = document.getElementById("lockScreen");
       const giftContent = document.getElementById("giftContent");
 
       if (input === SECRET_PASS) {
-        errorMsg.textContent = "";
+        isUnlocked = true;
+        if (errorMsg) errorMsg.textContent = "";
+        updateDaysCounter();
+        if (lockScreen) lockScreen.classList.add("hidden");
+        if (giftContent) giftContent.classList.remove("hidden");
+        startFlowersAndButterflies();
+        playGiftMusic();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (errorMsg) {
+        errorMsg.textContent = "كلمة السر غير صحيحة، حاول مرة أخرى ❤️";
+      }
+    }
+
+    if (passInput) {
+      passInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          unlockGift();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
